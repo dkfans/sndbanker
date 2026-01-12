@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <cstdio>
+#include <cstdint>
 
 extern int verbose;
 
@@ -28,9 +29,9 @@ public:
     std::string fname;
     std::vector<unsigned char> data;
     /** Unknown1. */
-    long unkn1;
+    int32_t unkn1;
     /** Unknown3. */
-    long sfxid;
+    int32_t sfxid;
 };
 
 #pragma pack(1)
@@ -40,11 +41,11 @@ public:
     /** Name of the sound file the sample comes from. */
     char fname[SAMPLE_FNAME_LEN];
     /** Offset of the sample data in DAT file. */
-    size_t data;
+    uint32_t data;
     /** Unknown1. */
-    long unkn1;
+    int32_t unkn1;
     /** Size of the sample file. */
-    size_t length;
+    uint32_t length;
     /** SFX ID. */
     unsigned char sfxid;
     /** Unknown3. */
@@ -54,19 +55,19 @@ public:
 class SoundBankHead {
 public:
   unsigned char field_0[14];
-  unsigned long field_E;
+  uint32_t field_E;
 };
 
 class SoundBankEntry {
 public:
     /** Offset of the first catalog entry in DAT file. */
-    unsigned long field_0;
+    uint32_t field_0;
     /** Offset to the sample data area. */
-    unsigned long field_4;
+    uint32_t field_4;
     /** Size of the sample catalog in DAT file. */
-    unsigned long field_8;
+    uint32_t field_8;
     /** Offset of the first catalog entry in DAT file. */
-    unsigned long field_C;
+    uint32_t field_C;
 };
 
 class SoundBankFoot {
@@ -74,12 +75,12 @@ public:
     /** Block 0x00 filled */
     char unkn7[16];
     /** Offset of the first catalog entry in DAT file. */
-    size_t start3;
+    uint32_t start3;
     /** Size of the catalog in DAT file. */
-    size_t catsize3;
+    uint32_t catsize3;
     char unkn8[48];
     /** Offset of the footer in DAT file. */
-    size_t footpos;
+    uint32_t footpos;
 };
 
 #pragma pack()
